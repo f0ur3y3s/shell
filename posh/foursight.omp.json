@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 2,
+  "final_space": true,
+  "console_title_template": "{{ .Shell }} in {{ .Folder }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "session",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "background": "#25be6a",
+          "foreground": "#161616",
+          "template": " {{ .UserName }}@{{ .HostName }} "
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "template": "  "
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "background": "#78a9ff",
+          "foreground": "#161616",
+          "properties": {
+            "style": "full"
+          },
+          "template": " {{ .Path }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "git",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "background": "#282828",
+          "foreground": "#dfdfe0",
+          "properties": {
+            "fetch_status": true,
+            "fetch_stash_count": true
+          },
+          "template": " {{ .HEAD }}{{ if .Staging.Changed }} <#25be6a>●</>{{ end }}{{ if .Working.Changed }} <#ee5396>●</>{{ end }}{{ if gt .Ahead 0 }} <#33b1ff>▴</>{{ end }}{{ if gt .Behind 0 }} <#be95ff>▾</>{{ end }}{{ if gt .StashCount 0 }} <#08bdba>(*)</>{{ end }}{{ if and (not .Staging.Changed) (not .Working.Changed) }} <#25be6a>✓</>{{ end }} "
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "background": "#282828",
+          "foreground": "#dfdfe0",
+          "properties": {
+            "time_format": "15:04:05"
+          },
+          "template": " {{ .CurrentDate | date .Format }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#ee5396",
+          "template": ">"
+        }
+      ]
+    }
+  ]
+}
